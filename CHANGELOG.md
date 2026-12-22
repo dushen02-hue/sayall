@@ -2,6 +2,21 @@
 
 本文件记录 SayAll（中文衍生版）的变更。上游功能变更见 [原项目发布页](https://github.com/walidboulanouar/freefall/releases)。
 
+## v2.0.0 (2026-12-22)
+
+性能优化版本，功能与 v0.3.0-sayall 完全一致，全部功能保留。
+
+### 启动性能
+- 大脑就绪探测轮询间隔由 200 ms 收紧到 50 ms：`listening()` 仅是一次本地 TCP connect，冷启动时感知大脑就绪最多提前 150 ms。
+
+### 端到端任务链路
+- 决策轮次中「等待无障碍元素表」与「读取前台应用」两项互不依赖的 I/O 由串行改为并行（`asyncio.gather`），缩短每轮规划的关键路径。
+- 遥测未启用时不再每轮重复构建一份脱敏上下文（元素表、笔记、转写等），上下文构建开销减半；启用遥测时行为不变。
+
+### 一致性修复
+- 版本号在 Python 包、Swift 应用、Info.plist、Rust 客户端、MSI 打包脚本等所有副本统一升级到 2.0.0，并通过 `tests/test_version.py` 校验。
+- 同步 `tests/test_version.py` 中的客户端名断言为 `SayAll.app`。
+
 ## v0.3.0-sayall (2026-12-22)
 
 首个 SayAll 版本，基于上游 `v0.3.0`（commit `8fc22dd`）。

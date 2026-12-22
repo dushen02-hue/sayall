@@ -3,12 +3,12 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
-  <img src="https://img.shields.io/badge/version-v0.3.0-lightgrey" alt="Version v0.3.0">
+  <img src="https://img.shields.io/badge/version-v2.0.0-lightgrey" alt="Version v2.0.0">
 </p>
 
 <p align="center"><b>开源语音屏幕助手——说出想法，它来点击。</b></p>
 
-SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v0.3.0 的**非官方中文衍生版**。它将 macOS 应用界面、引导流程、设置项、诊断信息，以及大脑端用户提示完整翻译为简体中文，并使用独立的品牌名与新图标。功能与上游版本一致，未修改任何产品逻辑。
+SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v0.3.0 的**非官方中文衍生版**。它将 macOS 应用界面、引导流程、设置项、诊断信息，以及大脑端用户提示完整翻译为简体中文，并使用独立的品牌名与新图标。v2.0.0 在功能完全保留的前提下优化了启动与端到端任务链路性能。
 
 上游英文说明见 [README.en.md](README.en.md)。
 
@@ -18,6 +18,7 @@ SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v
 - **中文状态提示**：状态标签、实时模式说明、快捷键冲突提示、模型与大脑启动错误说明。
 - **中文大脑消息**：任务失败 / 超时 / 停止、命令被拒绝、操作锁冲突等面向用户的提示。
 - **独立品牌**：应用显示名为 SayAll，配有全新的苹果风格图标。
+- **性能优化（v2.0）**：大脑冷启动就绪探测提速，决策轮次并行化 I/O 并消除冗余上下文构建；功能与 v0.3.0-sayall 完全一致。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 为保证协议兼容，客户端与大脑之间的内部状态标签、模型名、服务商名、API 密钥名、快捷键键名等保持原文；内部技术标识符（bundle id、模块名、Python 包名）也保持上游值，以确保权限授权、钥匙串与更新校验正常工作。
 
@@ -25,7 +26,7 @@ SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v
 
 ### 方式一：下载 Release 包（推荐）
 
-1. 从本仓库的 [Releases](../../releases) 下载 `SayAll-v0.3.0-arm64.zip` 并解压。
+1. 从本仓库的 [Releases](../../releases) 下载 `SayAll-v2.0.0-arm64.zip` 并解压。
 2. 将 `SayAll.app` 移动到 `/Applications`。
 3. 首次打开时如提示「无法验证开发者」，在终端执行：
 

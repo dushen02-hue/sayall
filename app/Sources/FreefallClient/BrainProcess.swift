@@ -270,7 +270,9 @@ public final class BrainProcess {
         while Date() < deadline {
             if Self.listening(host: host, port: port) { return .started }
             if !p.isRunning { break }
-            Thread.sleep(forTimeInterval: 0.2)
+            // 50 ms poll: listening() is a cheap local TCP connect, so a finer
+            // interval detects a ready brain up to 150 ms sooner on cold start.
+            Thread.sleep(forTimeInterval: 0.05)
         }
         let tail = BrainLaunch.redact(logTail(), secrets: Array(keys.values))
         stopNow()

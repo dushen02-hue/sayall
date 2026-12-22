@@ -141,7 +141,7 @@ import Testing
         #expect(BrainProcess.nextFreePort(after: 65535, count: 10) { _ in true } == nil)
         #expect(BrainProcess.fallbackPorts == 10)
         let why = BrainLaunch.portsTakenMessage(port: 8765, count: 10)
-        #expect(why.contains("Port 8765 and the next 10") && why.contains("lsof -nP -iTCP:8765") && why.contains("Settings > Brain"))
+        #expect(why.contains("端口 8765") && why.contains("lsof -nP -iTCP:8765") && why.contains("设置 > 大脑"))
     }
 
     @Test func aPlainListenerOrNothingIsNotAFreefallBrain() {
@@ -183,8 +183,8 @@ import Testing
         let asked8765 = try #require(URL(string: url))
         let own = try #require(b.ownerConnection(for: asked8765))
         #expect(own.url.absoluteString == "ws://127.0.0.1:\(port + 1)/v1/session")
-        #expect(b.movedNote?.contains("Port \(port) is used by another program") == true)
-        #expect(b.movedNote?.contains("listens on \(port + 1)") == true)
+        #expect(b.movedNote?.contains("端口 \(port) 已被其他程序") == true)
+        #expect(b.movedNote?.contains("监听 \(port + 1)") == true)
         // Our brain answers the check; the other program never did.
         #expect(BrainProcess.probe(host: "127.0.0.1", port: port + 1))
         #expect(!BrainProcess.probe(host: "127.0.0.1", port: port))
@@ -257,7 +257,7 @@ import Testing
         let pid = try #require(b.process?.processIdentifier)
         // The brain found the key in its environment and says so by name.
         let log = b.logTail()
-        #expect(log.contains("uses OPENROUTER_API_KEY, from Freefall.app (Keychain)"), "log: \(log)")
+        #expect(log.contains("uses OPENROUTER_API_KEY, from SayAll.app (Keychain)"), "log: \(log)")
         // Never in the log, never in ps-visible arguments.
         #expect(!log.contains(Self.syntheticKey))
         let argv = arguments(of: pid)

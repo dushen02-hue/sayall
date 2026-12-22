@@ -1711,12 +1711,20 @@ class Brain:
         # The element table read for this frame (the client sends it just
         # after the frame); none when the client sends no tables or its newest
         # one is for another frame size.
-        self.table = await self.elements.wait_for(frame.seq, frame.width, frame.height) if self.elements else None
         # A new turn: lines that move focus have run, and client_focus() reads
         # their time against the client's reports instead.
         self._client_stale = False
         self._planned_held = set(self.gate.held)
-        self._plan_app = await self.front_bundle()
+        # Element-table lookup and front-app read are independent: overlap them
+        # so the front_bundle thread hop does not sit behind a table wait.
+        if self.elements:
+            self.table, self._plan_app = await asyncio.gather(
+                self.elements.wait_for(frame.seq, frame.width, frame.height),
+                self.front_bundle(),
+            )
+        else:
+            self.table = None
+            self._plan_app = await self.front_bundle()
         table = self.table
         request_t = self.clock.now()
         obs_t = max(frame.t, frame.meta.get("verified_t", frame.t))
@@ -1761,8 +1769,14 @@ class Brain:
         )
         context = build_context(**parts)
         # Private hints (the user's memory) and per-app notes reach the model but never the run log.
-        logged = build_context(
-            **{**parts, "hints": [h for h in self.hints if h not in self.private_hints], "app_notes": None}
+        # Only build the redacted log context when telemetry actually consumes it: otherwise
+        # this duplicates the whole context (element table, notes, transcript) on every turn.
+        logged = (
+            build_context(
+                **{**parts, "hints": [h for h in self.hints if h not in self.private_hints], "app_notes": None}
+            )
+            if self.telemetry
+            else ""
         )
         self.feedback = []
         images = list(frames) + self.extra_images
