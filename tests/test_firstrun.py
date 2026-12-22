@@ -143,7 +143,7 @@ def test_serve_says_where_the_key_came_from(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", FAKE_OR_KEY)
     monkeypatch.setenv("FREEFALL_APP_KEYS", "OPENROUTER_API_KEY")
     notes = serve_notes(Config(provider="openrouter:x/y", decider="local"))
-    assert notes[-1] == "model openrouter:x/y uses OPENROUTER_API_KEY, from Freefall.app (Keychain)"
+    assert notes[-1] == "model openrouter:x/y uses OPENROUTER_API_KEY, from SayAll.app (Keychain)"
     assert len(notes) == 2 and "push to talk is off" in notes[0]  # no OpenAI key for speech (public #1250)
     assert not any("sk-or" in n for n in notes)
     monkeypatch.delenv("FREEFALL_APP_KEYS")
@@ -153,7 +153,7 @@ def test_serve_says_where_the_key_came_from(monkeypatch):
 def test_serve_without_key_says_who_should_supply_it(monkeypatch):
     _clear_keys(monkeypatch)
     monkeypatch.setenv("FREEFALL_APP_KEYS", "")  # started by the app, nothing saved
-    assert "not saved in Freefall.app" in serve_notes(Config(provider="openrouter:x/y", decider="local"))[-1]
+    assert "not saved in SayAll.app" in serve_notes(Config(provider="openrouter:x/y", decider="local"))[-1]
     monkeypatch.delenv("FREEFALL_APP_KEYS")  # started by hand
     monkeypatch.setattr("sys.platform", "darwin")
     note = serve_notes(Config(provider="openrouter:x/y", decider="local"))[-1]
@@ -212,7 +212,7 @@ def test_doctor_names_the_selected_model_and_its_key(monkeypatch):
 
     assert selected_key_report(Config(provider="fake:demo"), *app_selection(_Run("Demo", True))) == [
         "Selected model: fake:demo (needs no key)",
-        "Freefall.app uses Demo, which needs no key.",
+        "SayAll.app uses Demo, which needs no key.",
     ]
     assert app_selection(_Run(None, True)) == (None, None)  # app never opened
 

@@ -1023,7 +1023,7 @@ final class AppState: ObservableObject {
             if n.full != n.short { self?.showProblem(n.full) }
         }
         s.events.clock = { [weak self] c in self?.clock(c) }
-        s.events.log = { NSLog("Freefall: %@", $0) }
+        s.events.log = { NSLog("SayAll: %@", $0) }
     }
 
     /// `replay`: History's "Replay in Dry-run". The title may have been written

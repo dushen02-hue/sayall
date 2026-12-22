@@ -12,7 +12,7 @@ import Testing
 
     @Test func olderMacOSKeepsAccessibilityAndNoNote() {
         for version in [v(14, 0), v(26, 6), v(27, 0), v(27, 2)] {
-            #expect(ControlPermission.name(version) == "Accessibility")
+            #expect(ControlPermission.name(version) == "辅助功能")
             #expect(ControlPermission.note(version) == nil)
         }
     }
@@ -22,8 +22,8 @@ import Testing
             #expect(ControlPermission.name(version) == "System & App Protection Override")
             let note = ControlPermission.note(version) ?? ""
             #expect(note.contains("System & App Protection Override"))
-            #expect(note.contains("choose only the apps Freefall may control"))
-            #expect(note.contains("instead of Bypass System Protections"))
+            #expect(note.contains("你可以只选择允许 SayAll 控制的应用"))
+            #expect(note.contains("而不必选择「绕过系统保护」"))
         }
     }
 }

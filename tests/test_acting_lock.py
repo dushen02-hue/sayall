@@ -31,7 +31,7 @@ with acting.acting():
 
 def test_a_second_holder_is_refused_and_the_lock_is_let_go():
     with acting.acting():
-        with pytest.raises(AgentActing, match="Another Freefall agent is acting"):
+        with pytest.raises(AgentActing, match="另一个 SayAll 任务正在这台电脑上操作"):
             with acting.acting():
                 pass
     with acting.acting():
@@ -104,7 +104,7 @@ def test_an_unwritable_home_refuses_with_a_plain_message(tmp_path, monkeypatch, 
     blocked = tmp_path / "not-a-folder"
     blocked.write_text("a file where the lock folder would go")
     monkeypatch.setattr(acting, "lock_path", lambda: blocked / acting.FILE_NAME)
-    with pytest.raises(acting.LockUnavailable, match="cannot create its acting lock"):
+    with pytest.raises(acting.LockUnavailable, match="SayAll 无法创建操作锁"):
         with acting.acting():
             pass
 
@@ -116,7 +116,7 @@ def test_an_unwritable_home_refuses_with_a_plain_message(tmp_path, monkeypatch, 
     args = cli.build_parser().parse_args(["run", "--text", "x", "--provider", "fake:s"])
     assert cli.cmd_run(args) == 2
     err = capsys.readouterr().err
-    assert "home folder is writable" in err and "Traceback" not in err
+    assert "个人文件夹是否可写" in err and "Traceback" not in err
 
 
 def test_insert_says_another_agent_is_acting():
@@ -126,7 +126,7 @@ def test_insert_says_another_agent_is_acting():
         async with client("background") as (ws, s):
             with acting.acting():
                 await send(ws, "answer.insert", text="hello")
-                assert "acting on this computer" in (await until(ws, "error", code="agent_acting"))["message"]
+                assert "正在这台电脑上操作" in (await until(ws, "error", code="agent_acting"))["message"]
                 # The app still gets the insert error that closes its "Inserting" note.
                 await until(ws, "error", code="insert")
                 assert await asyncio.wait_for(s.job, 3) == []
@@ -160,4 +160,4 @@ def test_the_cli_says_why_it_refused(monkeypatch, capsys):
     monkeypatch.setattr(cli, "_run_async", refused)
     args = cli.build_parser().parse_args(["run", "--text", "x", "--provider", "fake:s"])
     assert cli.cmd_run(args) == 2
-    assert "Another Freefall agent is acting" in capsys.readouterr().err
+    assert "另一个 SayAll 任务正在这台电脑上操作" in capsys.readouterr().err

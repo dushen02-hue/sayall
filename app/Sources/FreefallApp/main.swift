@@ -339,13 +339,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             b.imagePosition = .imageLeading
             b.title = " " + state.menuBarTitle
             b.toolTip = "\(state.sendingText)。按住 \(state.companion.talk.display) 说话。"
-            b.setAccessibilityLabel("Freefall\(word)，\(state.sendingText)")
+            b.setAccessibilityLabel("SayAll\(word)，\(state.sendingText)")
         } else {
             item.length = NSStatusItem.squareLength
             b.title = ""
             b.imagePosition = .imageOnly
             b.toolTip = "SayAll：按住 \(state.companion.talk.display) 说话。当前未发送任何内容。"
-            b.setAccessibilityLabel("Freefall\(word)")
+            b.setAccessibilityLabel("SayAll\(word)")
         }
     }
 

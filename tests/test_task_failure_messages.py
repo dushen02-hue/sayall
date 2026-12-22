@@ -39,7 +39,7 @@ def test_model_error_reaches_the_user_history_and_log(monkeypatch, capsys):
     monkeypatch.setenv("OPENAI_API_KEY", fake_key)
     result = RunResult("error", error=f"HTTPStatusError: 401 Unauthorized for key {fake_key}")
     errors, notes, state = finish(result)
-    message = "Task failed: HTTPStatusError: 401 Unauthorized for key [redacted]"
+    message = "任务失败：HTTPStatusError: 401 Unauthorized for key [redacted]"
     assert errors == [{"code": "error", "message": message}]
     assert notes == [message]
     assert state == "stopped"
@@ -50,16 +50,16 @@ def test_model_error_reaches_the_user_history_and_log(monkeypatch, capsys):
 @pytest.mark.parametrize(
     "result, message",
     [
-        (RunResult("max_turns", turns=6), "Stopped after 6 turns without finishing"),
-        (RunResult("timeout"), "Task exceeded its time limit"),
-        (RunResult("max_turns", turns=1), "Stopped after 1 turn without finishing"),
+        (RunResult("max_turns", turns=6), "已执行 6 步仍未完成，已停止"),
+        (RunResult("timeout"), "任务已超过时间限制"),
+        (RunResult("max_turns", turns=1), "已执行 1 步仍未完成，已停止"),
         (
             RunResult("stuck", error="the same actions ran 3 turns in a row without finishing: click 746 519"),
-            "Stopped: the same actions kept repeating without progress",
+            "已停止：相同的操作反复重复，没有进展",
         ),
         (
             RunResult("unverified", summary="opened Mail", error="model said done but step_done p=0.20 < 0.5"),
-            "Task ended without verification: model said done but step_done p=0.20 < 0.5",
+            "任务结束但未通过核验：model said done but step_done p=0.20 < 0.5",
         ),
     ],
 )
@@ -72,8 +72,8 @@ def test_each_status_has_its_own_message(result, message):
 
 def test_unexpected_exception_is_named_not_hidden(capsys):
     errors, notes, state = finish(raises=ValueError("frame ring closed"))
-    assert errors == [{"code": "task", "message": "Task failed: ValueError: frame ring closed"}]
-    assert notes == ["Task failed: ValueError: frame ring closed"]
+    assert errors == [{"code": "task", "message": "任务失败：ValueError: frame ring closed"}]
+    assert notes == ["任务失败：ValueError: frame ring closed"]
     assert state == "stopped"
     assert "frame ring closed" in capsys.readouterr().err
 
@@ -98,7 +98,7 @@ def test_planner_proxy_error_hides_the_password(monkeypatch, capsys, sep):
     error = f"InvalidProxy: socks5h://user:{password}@127.0.0.1:9 (password {password} rejected)"
     errors, notes, _ = finish(RunResult("error", error=error))
     shown = errors[0]["message"]
-    assert shown.startswith("Task failed: InvalidProxy: socks5h://[redacted]@127.0.0.1:9")
+    assert shown.startswith("任务失败：InvalidProxy: socks5h://[redacted]@127.0.0.1:9")
     for text in (shown, notes[0], capsys.readouterr().err):
         assert FAKE_PASS not in text, text
 
@@ -114,7 +114,7 @@ def test_model_failure_names_the_model_not_verification(capsys):
     result.failed_model = "openai:gpt-6-luna"
     errors, notes, state = finish(result)
     message = (
-        "Model call failed (openai:gpt-6-luna): HTTP 429 from api.openai.com: Rate limit reached (rate_limit_exceeded)"
+        "模型调用失败（openai:gpt-6-luna）：HTTP 429 from api.openai.com: Rate limit reached (rate_limit_exceeded)"
     )
     assert errors == [{"code": "error", "message": message}]
     assert notes == [message] and state == "stopped"
@@ -123,7 +123,7 @@ def test_model_failure_names_the_model_not_verification(capsys):
 
 def test_multiline_error_is_one_line():
     message = failure_message(RunResult("error", error="HTTP 500\n<html>\n  oops"))
-    assert message == "Task failed: HTTP 500 <html> oops"
+    assert message == "任务失败：HTTP 500 <html> oops"
 
 
 @pytest.mark.parametrize("line", ['type "private note"', 'type #3 "private note"', 'type "truncated'])
@@ -138,5 +138,5 @@ def test_stuck_never_repeats_typed_text(line, capsys):
 
 def test_timeout_is_logged(capsys):
     errors, notes, _ = finish(raises=TimeoutError())
-    assert errors == [{"code": "timeout", "message": "Task exceeded its time limit"}]
-    assert "timeout: Task exceeded its time limit" in capsys.readouterr().err
+    assert errors == [{"code": "timeout", "message": "任务已超过时间限制"}]
+    assert "timeout: 任务已超过时间限制" in capsys.readouterr().err

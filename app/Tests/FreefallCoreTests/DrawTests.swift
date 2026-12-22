@@ -325,8 +325,8 @@ import Testing
     }
 
     @Test func historyWords() {
-        #expect(DrawWords.done(DrawSpec(shape: .box, text: "Save")) == "Highlighted \"Save\"")
-        #expect(DrawWords.done(DrawSpec(shape: .step, step: 2)) == "Showed step 2")
-        #expect(DrawWords.done(DrawSpec(shape: .answer, text: "long")) == "Answered")
+        #expect(DrawWords.done(DrawSpec(shape: .box, text: "Save")) == "高亮标注「Save」")
+        #expect(DrawWords.done(DrawSpec(shape: .step, step: 2)) == "展示了第 2 步")
+        #expect(DrawWords.done(DrawSpec(shape: .answer, text: "long")) == "作了回答")
     }
 }

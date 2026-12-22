@@ -3,12 +3,12 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
-  <img src="https://img.shields.io/badge/version-v2.0.0-lightgrey" alt="Version v2.0.0">
+  <img src="https://img.shields.io/badge/version-v2.1.0-lightgrey" alt="Version v2.1.0">
 </p>
 
 <p align="center"><b>开源语音屏幕助手——说出想法，它来点击。</b></p>
 
-SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v0.3.0 的**非官方中文衍生版**。它将 macOS 应用界面、引导流程、设置项、诊断信息，以及大脑端用户提示完整翻译为简体中文，并使用独立的品牌名与新图标。v2.0.0 在功能完全保留的前提下优化了启动与端到端任务链路性能。
+SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v0.3.0 的**非官方中文衍生版**。它将 macOS 应用界面、引导流程、设置项、诊断信息，以及大脑端用户提示完整翻译为简体中文，并使用独立的品牌名与新图标。v2.0.0 在功能完全保留的前提下优化了启动与端到端任务链路性能；v2.1.0 同步了全套中文测试断言并补齐品牌一致性。
 
 上游英文说明见 [README.en.md](README.en.md)。
 
@@ -26,7 +26,7 @@ SayAll 是一个基于 [Freefall](https://github.com/walidboulanouar/freefall) v
 
 ### 方式一：下载 Release 包（推荐）
 
-1. 从本仓库的 [Releases](../../releases) 下载 `SayAll-v2.0.0-arm64.zip` 并解压。
+1. 从本仓库的 [Releases](../../releases) 下载 `SayAll-v2.1.0-arm64.zip` 并解压。
 2. 将 `SayAll.app` 移动到 `/Applications`。
 3. 首次打开时如提示「无法验证开发者」，在终端执行：
 

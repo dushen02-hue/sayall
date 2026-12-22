@@ -26,25 +26,25 @@ import Testing
 
     @Test func aLongModelErrorGetsAPlainLineAndTheCardKeepsTheReason() {
         let quota = "Task failed: ProviderError: HTTP 429 from api.example.com: rate limit reached for requests"
-        #expect(CompanionNotice.error(code: "task", message: quota).short == "The model is busy or out of quota")
+        #expect(CompanionNotice.error(code: "task", message: quota).short == "模型繁忙或额度已用完")
         let key = "Task failed: ProviderError: HTTP 401 from api.example.com: invalid api key provided [redacted]"
         let n = CompanionNotice.error(code: "task", message: key)
-        #expect(n.short == "The model refused the key" && n.full == key + ". Re-enter the key in Settings > Models.")
+        #expect(n.short == "模型拒绝了该密钥" && n.full == key + ". " + CompanionNotice.keyStep)
         let slow = "Task failed: ProviderError: the Codex turn took longer than 120 s, so it was stopped by Freefall"
-        #expect(CompanionNotice.error(code: "task", message: slow).short == "The model took too long")
+        #expect(CompanionNotice.error(code: "task", message: slow).short == "模型响应过慢")
     }
 
     /// A model failure says what to do next.
     @Test func aModelFailureSaysWhatToDoNext() {
         let quota = "Task failed: ProviderError: HTTP 429 from api.example.com: rate limit reached"
-        #expect(CompanionNotice.error(code: "task", message: quota).full == quota + ". Wait a minute or pick another model.")
+        #expect(CompanionNotice.error(code: "task", message: quota).full == quota + ". " + CompanionNotice.quotaStep)
         let net = "Task failed: ConnectError: could not connect to api.example.com"
-        #expect(CompanionNotice.error(code: "task", message: net).full.hasSuffix("Check your connection or proxy, then try again."))
+        #expect(CompanionNotice.error(code: "task", message: net).full.hasSuffix(CompanionNotice.networkStep))
         // The brain already leads with the step: not said twice.
         let brain = "Model call failed (gemini): Wait a minute or pick another model. (the model call failed after one retry: HTTP 429)"
         #expect(CompanionNotice.error(code: "task", message: brain).full == brain)
         // A short message gets the step too.
-        #expect(CompanionNotice.error(code: "task", message: "HTTP 401").full == "HTTP 401. Re-enter the key in Settings > Models.")
+        #expect(CompanionNotice.error(code: "task", message: "HTTP 401").full == "HTTP 401. " + CompanionNotice.keyStep)
         // Errors that are not about the model keep their words.
         let stopped = "Task exceeded its time limit"
         #expect(CompanionNotice.error(code: "timeout", message: stopped).full == stopped)
@@ -58,11 +58,11 @@ import Testing
 
     @Test func theConnectionNoticesFitAndExplain() {
         let r = CompanionNotice.reconnecting(reason: "The network connection was lost.", attempt: 2, of: 5)
-        #expect(r.short == "Lost the brain. Reconnecting" && r.short.count <= 40)
-        #expect(r.full.contains("The network connection was lost.") && r.full.contains("try 2 of 5"))
+        #expect(r.short == "与大脑断开，正在重连" && r.short.count <= 40)
+        #expect(r.full.contains("The network connection was lost.") && r.full.contains("第 2 次，共 5 次"))
         let g = CompanionNotice.gaveUp(reason: "Could not connect to the server.", tries: 5)
-        #expect(g.short == "Can't reach the brain" && g.full.contains("after 5 tries") && g.full.contains("Settings > Brain"))
-        #expect(CompanionNotice.reconnected.short == "Back online")
+        #expect(g.short == "无法连接大脑" && g.full.contains("尝试 5 次") && g.full.contains("设置 > 大脑"))
+        #expect(CompanionNotice.reconnected.short == "已重新连接")
     }
 
     /// #1237: the label says which setting keeps Live off, whole, for every model.
@@ -70,11 +70,11 @@ import Testing
         for model in LocalSpeechModel.all.map(Optional.some) + [nil] {
             for whisperServer in [true, false] {
                 let n = CompanionNotice.liveRefused(model: model, whisperServer: whisperServer)
-                #expect(n.short.hasSuffix(": Live is off"), "\(n.short)")  // not cut
+                #expect(n.short.hasSuffix("：实时模式已关闭"), "\(n.short)")  // not cut
                 #expect(n.short.count <= CompanionNotice.limit)
                 // The bubble shows 4 lines and the card 6: what to do comes first, and it stays short.
-                #expect(n.full.hasPrefix("To use Live, ") && n.full.count <= 200, "\(n.full.count): \(n.full)")
-                if let model { #expect(n.short.hasPrefix(model.name) && n.full.contains("choose Cloud")) }
+                #expect(n.full.hasPrefix("要使用实时模式，") && n.full.count <= 200, "\(n.full.count): \(n.full)")
+                if let model { #expect(n.short.contains(model.name) && n.full.contains("「云端」")) }
             }
         }
     }

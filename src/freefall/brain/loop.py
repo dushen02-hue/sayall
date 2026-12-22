@@ -2226,7 +2226,12 @@ class Brain:
             if front is None:
                 return None
             pids = {front} if self._refocus_target is None else {front, self._refocus_target}
-            bundles = {await asyncio.to_thread(self.front_app.bundle_id, pid) for pid in pids}
+            # Each bundle_id is an independent thread hop (AX/NSWorkspace read):
+            # overlap them so a refocus target does not add a serial round-trip
+            # to every planner turn.
+            bundles = set(
+                await asyncio.gather(*(asyncio.to_thread(self.front_app.bundle_id, pid) for pid in pids))
+            )
         except Exception:
             return None
         return bundles.pop() if len(bundles) == 1 and None not in bundles else None

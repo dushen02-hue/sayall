@@ -269,7 +269,7 @@ public final class UpdateInstaller {
     func check(staged: URL, runningApp: URL, expectedVersion: String, manifestTeamID: String?) throws {
         let new = Self.bundleInfo(staged), old = Self.bundleInfo(runningApp)
         guard let id = new.id, id == old.id else {
-            throw UpdateInstall.Failure("下载的应用不是 Freefall（\(new.id ?? "无 bundle id")），因此未安装。")
+            throw UpdateInstall.Failure("下载的应用不是 SayAll（\(new.id ?? "无 bundle id")），因此未安装。")
         }
         guard new.version == expectedVersion else {
             throw UpdateInstall.Failure("下载的应用版本是 \(new.version ?? "?")，而不是 \(expectedVersion)，因此未安装。")
@@ -323,7 +323,7 @@ public final class UpdateInstaller {
             _ = try fm.replaceItemAt(runningApp, withItemAt: staged.app, backupItemName: backupName,
                                      options: [.withoutDeletingBackupItem])
         } catch {
-            throw UpdateInstall.Failure("无法替换 Freefall（\(error.localizedDescription)）。未做任何更改。")
+            throw UpdateInstall.Failure("无法替换 SayAll（\(error.localizedDescription)）。未做任何更改。")
         }
         if fm.fileExists(atPath: backup.path) { try fm.moveItem(at: backup, to: previousApp) }
         let state = UpdateInstall.State(fromVersion: fromVersion, toVersion: staged.version, appPath: runningApp.path,

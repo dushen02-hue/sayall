@@ -77,7 +77,7 @@ final class MemoryDefaults: UserDefaults {
             #expect(first.settings.talk == SystemShortcuts.fallbackTalk)
             #expect(first.settings.memoryEnabled == false)  // the rest of the settings are kept
             #expect(CompanionSettings.load(from: d).talk == SystemShortcuts.fallbackTalk)  // saved
-            #expect(SystemShortcuts.movedNote().contains("⌃⇧Space"))
+            #expect(SystemShortcuts.movedNote().contains("⌃⇧空格"))
 
             // The next launch says nothing, and choosing ⌃Space on purpose is kept.
             #expect(!CompanionSettings.load(from: d, symbolicHotKeys: nil, keyboardSources: 5).moved)
@@ -141,10 +141,10 @@ final class MemoryDefaults: UserDefaults {
     @Test func severalKeyboardsMoveTheDefaultTalkShortcut() {
         let talk = SystemShortcuts.defaultTalk(symbolicHotKeys: nil, keyboardSources: 2)
         #expect(talk == SystemShortcuts.fallbackTalk)
-        #expect(talk.display == "⌃⇧Space")
+        #expect(talk.display == "⌃⇧空格")
         #expect(ShortcutRules.allowed(talk))
         #expect(ShortcutRules.conflict(talk) == nil)
         #expect(!SystemShortcuts.holds(talk, symbolicHotKeys: nil, keyboardSources: 2))
-        #expect(SystemShortcuts.note(controlSpace).contains("switches the keyboard input source"))
+        #expect(SystemShortcuts.note(controlSpace).contains("切换这台 Mac 的键盘输入源"))
     }
 }

@@ -44,7 +44,7 @@ import Testing
         root = FileManager.default.temporaryDirectory.appendingPathComponent("ff-update-\(UUID().uuidString.prefix(8))")
         apps = root.appendingPathComponent("Applications")
         profile = root.appendingPathComponent("profile")
-        running = apps.appendingPathComponent("Freefall.app")
+        running = apps.appendingPathComponent("SayAll.app")
         try FileManager.default.createDirectory(at: apps, withIntermediateDirectories: true)
     }
 
@@ -65,7 +65,7 @@ import Testing
 
     func dmg(version: String, sig: String, id: String = "ai.freefall.app") throws -> URL {
         let d = root.appendingPathComponent("dmg-\(version)-\(UUID().uuidString.prefix(4))")
-        try Self.makeApp(at: d.appendingPathComponent("Freefall.app"), version: version, sig: sig, id: id)
+        try Self.makeApp(at: d.appendingPathComponent("SayAll.app"), version: version, sig: sig, id: id)
         return d
     }
 
@@ -87,21 +87,21 @@ import Testing
         guard case .refuse(let w1) = UpdateInstall.trust(running: team, candidate: other, manifestTeamID: "ABCDE12345") else {
             Issue.record("other team accepted"); return
         }
-        #expect(w1.contains("different developer"))
+        #expect(w1.contains("其他开发者签名"))
         guard case .refuse(let w2) = UpdateInstall.trust(running: team, candidate: team, manifestTeamID: "ZZZZZ99999") else {
             Issue.record("manifest team mismatch accepted"); return
         }
-        #expect(w2.contains("signed manifest names another developer"))
+        #expect(w2.contains("已签名的清单指向其他开发者"))
         if case .accept = UpdateInstall.trust(running: team, candidate: team, manifestTeamID: nil) { Issue.record("null manifest team accepted") }
         if case .accept = UpdateInstall.trust(running: team, candidate: adhoc, manifestTeamID: "ABCDE12345") { Issue.record("adhoc over team accepted") }
         if case .accept = UpdateInstall.trust(running: adhoc, candidate: .unsigned, manifestTeamID: nil) { Issue.record("broken accepted") }
         #expect(UpdateInstall.trust(running: adhoc, candidate: adhoc, manifestTeamID: nil) == .accept(note: UpdateInstall.adhocNote))
-        #expect(UpdateInstall.adhocNote.contains("not notarized"))
+        #expect(UpdateInstall.adhocNote.contains("未经公证"))
         let tampered = UpdateInstall.Signature(valid: false, teamID: "ABCDE12345", adhoc: false)
         #expect(UpdateInstall.trust(running: tampered, candidate: adhoc, manifestTeamID: nil) == .refuse(UpdateInstall.runningBroken))
         #expect(UpdateInstall.trust(running: tampered, candidate: team, manifestTeamID: "ABCDE12345")
             == .refuse(UpdateInstall.runningBroken))
-        #expect(UpdateInstall.runningBroken == "Your installed Freefall's signature does not verify; reinstall from the releases page.")
+        #expect(UpdateInstall.runningBroken == "你安装的 SayAll 签名校验失败；请从发布页面重新安装。")
     }
 
     // MARK: swap and rollback
@@ -121,7 +121,7 @@ import Testing
         #expect(version(i.previousApp) == "0.2.0")
         #expect(state.fromVersion == "0.2.0" && state.toVersion == "0.3.0")
         #expect(!FileManager.default.fileExists(atPath: staged.app.path))
-        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
 
         i.recordLaunch(version: "0.3.0")
         #expect(i.recordBrain(ok: false, version: "0.3.0") == .watching(failures: 1))
@@ -132,7 +132,7 @@ import Testing
         #expect(version(running) == "0.2.0")
         #expect(!FileManager.default.fileExists(atPath: i.previousApp.path))
         #expect(i.load() == nil)
-        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
     }
 
     @Test func healthyBrainConfirmsAndNoRollbackIsOffered() throws {
@@ -158,7 +158,7 @@ import Testing
                         expectedVersion: "0.3.0", manifestTeamID: "ABCDE12345")
         }
         #expect(version(running) == "0.2.0")
-        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
         // The same team with the manifest naming it is accepted.
         let ok = try i.stage(dmg: try dmg(version: "0.3.0", sig: "valid ABCDE12345"), runningApp: running,
                              expectedVersion: "0.3.0", manifestTeamID: "ABCDE12345")
@@ -170,10 +170,10 @@ import Testing
         try Self.makeApp(at: running, version: "0.2.0", sig: "valid adhoc")
         let i = installer()
         let cases: [(URL, String, String)] = [
-            (try dmg(version: "0.3.0", sig: "broken"), "0.3.0", "code signature is broken"),
-            (try dmg(version: "0.3.0", sig: "valid adhoc", id: "com.evil.app"), "0.3.0", "not Freefall"),
-            (try dmg(version: "0.2.5", sig: "valid adhoc"), "0.3.0", "not 0.3.0"),
-            (try dmg(version: "0.1.0", sig: "valid adhoc"), "0.1.0", "older version"),
+            (try dmg(version: "0.3.0", sig: "broken"), "0.3.0", "代码签名已损坏"),
+            (try dmg(version: "0.3.0", sig: "valid adhoc", id: "com.evil.app"), "0.3.0", "不是 SayAll"),
+            (try dmg(version: "0.2.5", sig: "valid adhoc"), "0.3.0", "而不是 0.3.0"),
+            (try dmg(version: "0.1.0", sig: "valid adhoc"), "0.1.0", "退回到旧版本"),
         ]
         for (d, expected, words) in cases {
             do {
@@ -183,7 +183,7 @@ import Testing
                 #expect(f.message.contains(words), "\(f.message)")
             }
             #expect(version(running) == "0.2.0")
-            #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+            #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
         }
         let empty = root.appendingPathComponent("empty-dmg")
         try FileManager.default.createDirectory(at: empty, withIntermediateDirectories: true)
@@ -248,10 +248,10 @@ import Testing
                             expectedVersion: "0.3.0", manifestTeamID: "ABCDE12345")
             Issue.record("a self-signed certificate carrying the team ID was accepted")
         } catch let f as UpdateInstall.Failure {
-            #expect(f.message.contains("code signature is broken"), "\(f.message)")
+            #expect(f.message.contains("代码签名已损坏"), "\(f.message)")
         }
         #expect(version(running) == "0.2.0")
-        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
     }
 
     @Test func runningAppWithUnanchoredTeamFallsBackToTheManifestRule() throws {
@@ -274,26 +274,26 @@ import Testing
                 #expect(f.message == UpdateInstall.runningBroken, "\(f.message)")
             }
             #expect(version(running) == "0.2.0")
-            #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+            #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
         }
     }
 
     @Test func symlinkedAppInTheImageIsRefused() throws {
         defer { cleanup() }
         try Self.makeApp(at: running, version: "0.2.0", sig: "valid adhoc")
-        let elsewhere = try Self.makeApp(at: root.appendingPathComponent("elsewhere/Freefall.app"), version: "0.3.0",
+        let elsewhere = try Self.makeApp(at: root.appendingPathComponent("elsewhere/SayAll.app"), version: "0.3.0",
                                          sig: "valid adhoc")
         let image = root.appendingPathComponent("dmg-link")
         try FileManager.default.createDirectory(at: image, withIntermediateDirectories: true)
-        try FileManager.default.createSymbolicLink(at: image.appendingPathComponent("Freefall.app"),
+        try FileManager.default.createSymbolicLink(at: image.appendingPathComponent("SayAll.app"),
                                                    withDestinationURL: elsewhere)
         do {
             _ = try installer().stage(dmg: image, runningApp: running, expectedVersion: "0.3.0", manifestTeamID: nil)
-            Issue.record("a symlinked Freefall.app was staged")
+            Issue.record("a symlinked SayAll.app was staged")
         } catch let f as UpdateInstall.Failure {
-            #expect(f.message.contains("a link or a file"), "\(f.message)")
+            #expect(f.message.contains("是链接或普通文件"), "\(f.message)")
         }
-        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["Freefall.app"])
+        #expect(try FileManager.default.contentsOfDirectory(atPath: apps.path) == ["SayAll.app"])
     }
 
     @Test func wholeDiskFromAttachPlist() {

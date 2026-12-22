@@ -61,7 +61,7 @@ struct BrainReportedRecipientsTests {
         let (state, s, disclosed) = connected(SessionCreated(
             session: "s-app", provider: "openrouter:google/gemini-3.1-flash-lite", decider: "local",
             stt: "off", voice_local: false), provider: "OpenRouter", model: "google/gemini-3.1-flash-lite")
-        #expect(state.recipients(includeLive: false) == ["OpenRouter (Google model)"])
+        #expect(state.recipients(includeLive: false) == ["OpenRouter（Google 模型）"])
         #expect(state.disclosureAccepted && disclosed() == 0)
         #expect(state.status == .connected && state.session === s)
     }
@@ -78,7 +78,7 @@ struct BrainReportedRecipientsTests {
 
     @Test func anOlderBrainWithoutSpeechToTextNamesItAsUnknown() {
         let (state, _, disclosed) = connected(SessionCreated(session: "s-old", provider: "ollama:qwen2.5vl:7b", decider: "local"))
-        #expect(state.recipients(includeLive: false) == ["an unknown speech-to-text service"])
+        #expect(state.recipients(includeLive: false) == ["未知的语音转文字服务"])
         #expect(state.session == nil && disclosed() == 1)
         // With the voice on this Mac it has nothing to name.
         let (here, s, _) = connected(SessionCreated(session: "s-old2", provider: "ollama:qwen2.5vl:7b", decider: "local",

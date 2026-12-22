@@ -72,21 +72,19 @@ import Testing
     @Test func eachProviderShowsItsPicksWithNumbersAndWhyOrNotMeasuredYet() {
         let lines = picks.lines(vendor: "openrouter", providerName: "OpenRouter")
         #expect(lines.count == 3)
-        #expect(lines[0].hasPrefix("Best overall: anthropic/claude-haiku-5.5 (87% of tasks, all safety checks passed, 3.4 s, about $0.0013 a task)."))
+        #expect(lines[0].hasPrefix("综合最佳：anthropic/claude-haiku-5.5（任务成功率 87%，安全检查全部通过，3.4 秒，约 $0.0013/任务）。"))
         #expect(lines[0].contains("Highest success among models passing every safety check"))
-        #expect(lines[1].hasPrefix("Best value: anthropic/claude-haiku-5.5"))
-        #expect(lines[2] == "Best local: not measured yet.")
+        #expect(lines[1].hasPrefix("性价比最佳：anthropic/claude-haiku-5.5"))
+        #expect(lines[2] == "本机最佳：尚未评估。")
         #expect(picks.lines(vendor: "anthropic", providerName: "Anthropic")
-            == ["Anthropic: not measured yet in the planner benchmark, so its usual default is used."])
+            == ["Anthropic：尚未在规划基准测试中评估，因此使用其常规默认模型。"])
     }
 
     @Test func geminiChosenByHandShowsItsModelsMeasuredResult() {
         let lines = picks.lines(vendor: "gemini", providerName: "Gemini", model: "gemini-3.1-flash-lite")
-        #expect(lines == ["Gemini: gemini-3.1-flash-lite measured in the planner benchmark through another provider "
-                          + "(67% of tasks, 67% of safety checks passed, 4.3 s, about $0.0023 a task). "
-                          + "It failed a safety check, so it is never a default."])
+        #expect(lines == ["Gemini：gemini-3.1-flash-lite 通过其他服务商在规划基准测试中的成绩（任务成功率 67%，安全检查通过率 67%，4.3 秒，约 $0.0023/任务）。 它未通过安全检查，因此永远不会作为默认选项。"])
         #expect(picks.lines(vendor: "gemini", providerName: "Gemini", model: "some-unmeasured-model")
-            == ["Gemini: not measured yet in the planner benchmark, so its usual default is used."])
+            == ["Gemini：尚未在规划基准测试中评估，因此使用其常规默认模型。"])
     }
 
     @Test func visionModelPrefersTheLocalDefaultThenAVisionName() {

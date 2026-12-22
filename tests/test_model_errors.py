@@ -106,7 +106,7 @@ def test_non_stream_reply_stops_the_brain_without_resending_the_screen(monkeypat
     assert len(requests) == 1 and b"data:image/" in requests[0].content
     assert result.status == "error" and result.commands == 0
     assert failure_message(result) == (
-        f"Model call failed (lmstudio:test): localhost sent no stream events (reply type {mime})"
+        f"模型调用失败（lmstudio:test）：localhost sent no stream events (reply type {mime})"
     )
 
 
@@ -178,14 +178,14 @@ def test_brain_names_the_model_when_its_call_fails(monkeypatch):
         == f"Check your connection or proxy, then try again. (the model call failed after one retry: {detail})"
     )
     message = failure_message(result)
-    assert message == f"Model call failed (fake:scripted): {result.error}"
+    assert message == f"模型调用失败（fake:scripted）：{result.error}"
     assert "verification" not in message
 
 
 def test_a_failure_outside_the_model_is_not_blamed_on_it(monkeypatch):
     result = run_failing(monkeypatch, provider_fails=False)
     assert result.status == "error" and result.failed_model == ""
-    assert failure_message(result) == "Task failed: RuntimeError: executor went away"
+    assert failure_message(result) == "任务失败：RuntimeError: executor went away"
 
 
 def test_without_verification_only_for_a_done_claim():
@@ -193,5 +193,5 @@ def test_without_verification_only_for_a_done_claim():
         assert "verification" not in failure_message(RunResult(status, error="x", turns=2))
     claim = RunResult("unverified", summary="sent", error="model said done but step_done returned no verdict")
     assert (
-        failure_message(claim) == "Task ended without verification: model said done but step_done returned no verdict"
+        failure_message(claim) == "任务结束但未通过核验：model said done but step_done returned no verdict"
     )

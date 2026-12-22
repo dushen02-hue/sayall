@@ -87,7 +87,7 @@ public enum InputReadiness {
         Problem(id: "accessibility",
                 short: (controlName == "辅助功能" || controlName == "Accessibility") ? "允许 SayAll 使用辅助功能" : "在保护覆盖中允许 SayAll",
                 full: "SayAll 无法读取或操作其他应用：SayAll 的「\(controlName)」权限已关闭，因此不会发送屏幕，也不会点击或输入任何内容。"
-                    + "请打开「\(settings) > \(controlName)」，为 Freefall（而不是你的终端）打开开关。"
+                    + "请打开「\(settings) > \(controlName)」，为 SayAll（而不是你的终端）打开开关。"
                     + "如果已经打开，请关闭再重新打开，或用 - 移除 SayAll 后再用 + 添加当前这份副本。")
     }
 
