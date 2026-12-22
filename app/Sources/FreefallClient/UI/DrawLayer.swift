@@ -18,7 +18,7 @@ enum DrawMetrics {
     /// with the gap after it.
     static let mark: CGFloat = 14
     static let markSpan: CGFloat = 18
-    /// The "Freefall" header line on note and answer cards.
+    /// The "SayAll" header line on note and answer cards.
     static let cardHeader: CGFloat = 20
 
     static func textSize(_ s: String, font: NSFont, width: CGFloat = 1000) -> CGSize {
@@ -400,7 +400,7 @@ struct CardButton: View {
     }
 }
 
-/// A short glass note (`card`), headed "Freefall" like the answer card so it
+/// A short glass note (`card`), headed "SayAll" like the answer card so it
 /// never passes for a system alert or another app's.
 struct NoteCard: View {
     let text: String
@@ -410,14 +410,14 @@ struct NoteCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 5) {
                 Image(systemName: icon ?? "text.bubble.fill").foregroundStyle(accent).font(.system(size: 11, weight: .semibold))
-                Text("Freefall").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
+                Text("SayAll").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
             }
             .frame(height: DrawMetrics.cardHeader - 4)
             Text(text).font(Font(DrawMetrics.cardFont)).foregroundStyle(Theme.Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Freefall 便签：\(text)")
+        .accessibilityLabel("SayAll 便签：\(text)")
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
         .overlay(alignment: .leading) {
@@ -440,7 +440,7 @@ struct AnswerCard: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Image(systemName: icon ?? "text.bubble.fill").foregroundStyle(accent).font(.system(size: 12, weight: .semibold))
-                Text("Freefall").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
+                Text("SayAll").font(Theme.Typography.caption).foregroundStyle(Theme.Palette.ink2)
                 Spacer()
                 // Plain SwiftUI taps (no AppKit buttons): the same in the panel and in offscreen renders.
                 CardButton(title: copied ? "已复制" : "复制", symbol: copied ? "checkmark" : "doc.on.doc", help: "复制回答") {
@@ -466,7 +466,7 @@ struct AnswerCard: View {
         // Belt and braces with attributed(): no URL ever opens from the card.
         .environment(\.openURL, OpenURLAction { _ in .discarded })
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Freefall 的回答")
+        .accessibilityLabel("SayAll 的回答")
     }
 
     var blocks: some View {

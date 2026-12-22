@@ -4,7 +4,7 @@ A run that moves the pointer or types (CLI `run --live`, and any app or
 `connect` session outside Dry-run and Guide) holds an exclusive lock on a
 file at a fixed path in the user's home, whatever `data_dir` says. Another
 run that would act while it is held refuses to start: two agents typing into
-the same screen fight over it, and a model that types a Freefall command into
+the same screen fight over it, and a model that types a SayAll command into
 a terminal (public #63) cannot start a second agent behind the first one's
 back, however the command was typed (in pieces, from shell history, through
 an alias).
@@ -32,7 +32,7 @@ except ImportError:  # macOS and Linux: fcntl.flock above
 
 FILE_NAME = "acting.lock"
 MESSAGE = (
-    "另一个 Freefall 任务正在这台电脑上操作。请先停止它（连按两次 Esc，或在应用中点击停止），然后重试。"
+    "另一个 SayAll 任务正在这台电脑上操作。请先停止它（连按两次 Esc，或在应用中点击停止），然后重试。"
 )
 
 
@@ -51,7 +51,7 @@ class LockUnavailable(AgentActing):
     def __init__(self, exc: OSError):
         why = exc.strerror or type(exc).__name__
         super().__init__(
-            f"Freefall 无法创建操作锁（{why}），因此不会执行操作。 "
+            f"SayAll 无法创建操作锁（{why}），因此不会执行操作。 "
             "请检查你的个人文件夹是否可写，然后重试。"
         )
 

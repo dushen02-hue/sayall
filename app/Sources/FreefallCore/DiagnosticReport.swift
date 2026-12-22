@@ -76,7 +76,7 @@ public enum DiagnosticReport {
     public static func text(_ f: Facts, logs: [(name: String, text: String)], secrets: [String],
                             home: String = NSHomeDirectory()) -> String {
         func clean(_ s: String) -> String { scrub(s, secrets: secrets, home: home) }
-        var out = ["Freefall 诊断报告（不含密钥、请求文本和屏幕内容）", ""]
+        var out = ["SayAll 诊断报告（不含密钥、请求文本和屏幕内容）", ""]
         out.append("应用：\(f.appVersion)")
         out.append("macOS: \(f.macOS)")
         out.append("机型：\(f.macModel)")

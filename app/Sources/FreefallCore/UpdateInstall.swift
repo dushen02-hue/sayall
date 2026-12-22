@@ -75,11 +75,11 @@ public enum UpdateInstall {
         case refuse(String)
     }
 
-    public static let adhocNote = "此版本未经公证。Freefall 改为校验了已签名的更新清单和"
+    public static let adhocNote = "此版本未经公证。SayAll 改为校验了已签名的更新清单和"
         + "下载文件的 SHA-256。重启后，macOS 会再次要求你允许屏幕录制、"
         + "辅助功能和麦克风权限。"
 
-    public static let runningBroken = "你安装的 Freefall 签名校验失败；请从发布页面重新安装。"
+    public static let runningBroken = "你安装的 SayAll 签名校验失败；请从发布页面重新安装。"
 
     /// The rule: a running Developer ID build accepts only the same team ID,
     /// and the signed manifest must name that team too. A running ad-hoc build
@@ -235,14 +235,14 @@ public final class UpdateInstaller {
                 mounter.detach(mount, device: device)
                 try? fm.removeItem(at: mount)
             }
-            let source = mount.appendingPathComponent("Freefall.app")
+            let source = mount.appendingPathComponent("SayAll.app")
             // attributesOfItem does not follow a final symlink (lstat): a link
             // named Freefall.app pointing anywhere else is refused, not copied.
             guard let type = (try? fm.attributesOfItem(atPath: source.path))?[.type] as? FileAttributeType else {
-                throw UpdateInstall.Failure("磁盘映像中没有 Freefall.app，因此未安装任何内容。")
+                throw UpdateInstall.Failure("磁盘映像中没有 SayAll.app，因此未安装任何内容。")
             }
             guard type == .typeDirectory else {
-                throw UpdateInstall.Failure("磁盘映像中的 Freefall.app 是链接或普通文件，而不是应用，因此未安装任何内容。")
+                throw UpdateInstall.Failure("磁盘映像中的 SayAll.app 是链接或普通文件，而不是应用，因此未安装任何内容。")
             }
             try fm.copyItem(at: source, to: staged)
         } catch let f as UpdateInstall.Failure {
@@ -250,7 +250,7 @@ public final class UpdateInstaller {
             throw f
         } catch {
             try? fm.removeItem(at: staged)
-            throw UpdateInstall.Failure("无法将新版本复制到 Freefall 旁边：\(error.localizedDescription)")
+            throw UpdateInstall.Failure("无法将新版本复制到 SayAll 旁边：\(error.localizedDescription)")
         }
         do {
             try check(staged: staged, runningApp: runningApp, expectedVersion: expectedVersion,

@@ -43,7 +43,7 @@ public enum ModelChoice {
         let why = p.scripted ? demoNotice : "\(p.name) 需要密钥才能工作。"
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "使用我的 ChatGPT 套餐",
-                         note: why + " 你已在 Codex CLI 中登录 ChatGPT，因此 Freefall 可以无需 API 密钥使用该套餐。")
+                         note: why + " 你已在 Codex CLI 中登录 ChatGPT，因此 SayAll 可以无需 API 密钥使用该套餐。")
         }
         if let ready = BrainLaunch.providers.first(where: { q in q.keyAccount.map(keySaved) ?? false }) {
             return Offer(provider: ready.name, title: "使用 \(ready.name)",

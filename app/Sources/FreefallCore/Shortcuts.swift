@@ -295,7 +295,7 @@ public enum ShortcutRules {
     /// The same rules against every other Freefall shortcut (talk, stop, open).
     public static func conflict(_ s: Shortcut, others: [Shortcut]) -> Conflict? {
         if s.keyCode != Shortcut.escapeKeyCode, others.contains(s) {
-            return Conflict(message: "\(s.display) 已经是 Freefall 的快捷键。每个快捷键都需要独立的组合键。", blocking: true)
+            return Conflict(message: "\(s.display) 已经是 SayAll 的快捷键。每个快捷键都需要独立的组合键。", blocking: true)
         }
         return conflict(s, other: nil)
     }

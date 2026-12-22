@@ -108,21 +108,21 @@ public struct CompanionNotice: Equatable, Sendable {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         return CompanionNotice(
             short: "与大脑断开，正在重连",
-            full: "Freefall 与大脑的连接已断开" + (why.isEmpty ? "" : "（\(why)）")
+            full: "SayAll 与大脑的连接已断开" + (why.isEmpty ? "" : "（\(why)）")
                 + "。正在自动重连（第 \(attempt) 次，共 \(total) 次）。恢复之前不会执行任何操作。")
     }
 
     /// Back after a lost connection.
     public static let reconnected = CompanionNotice(
         short: "已重新连接",
-        full: "Freefall 已重新连接大脑。连接断开时正在运行的任务已停止；如需继续请重新提问。")
+        full: "SayAll 已重新连接大脑。连接断开时正在运行的任务已停止；如需继续请重新提问。")
 
     /// Every try failed: the user decides what next.
     public static func gaveUp(reason: String, tries: Int) -> CompanionNotice {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         return CompanionNotice(
             short: "无法连接大脑",
-            full: "Freefall 尝试 \(tries) 次后仍无法连接大脑" + (why.isEmpty ? "" : "（\(why)）")
+            full: "SayAll 尝试 \(tries) 次后仍无法连接大脑" + (why.isEmpty ? "" : "（\(why)）")
                 + "。请检查「设置 > 大脑」，或重新提问再试一次。")
     }
 

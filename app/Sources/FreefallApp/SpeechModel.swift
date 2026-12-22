@@ -132,12 +132,12 @@ struct SpeechRecognitionSection: View {
         Section(header: FormHeader("本机模型")) {
             if models.available {
                 if models.needsRuntime {
-                    Text("此大脑不包含本机语音识别。Freefall.dmg 安装包中已包含；若从源码安装且使用 Python 3.12 或 3.13，请在 Freefall 目录中运行：make app")
+                    Text("此大脑不包含本机语音识别。SayAll.dmg 安装包中已包含；若从源码安装且使用 Python 3.12 或 3.13，请在 SayAll 目录中运行：make app")
                         .font(T.callout).foregroundStyle(P.ink2)
                 }
                 ForEach(LocalSpeechModel.all) { row($0) }
             } else {
-                Text("本机语音识别需要 Python 3.12 或 3.13。请安装 Python 3.13，删除 Freefall 目录中的 .venv 文件夹，然后运行：make app")
+                Text("本机语音识别需要 Python 3.12 或 3.13。请安装 Python 3.13，删除 SayAll 目录中的 .venv 文件夹，然后运行：make app")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
         }

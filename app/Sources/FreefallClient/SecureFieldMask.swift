@@ -55,10 +55,10 @@ public final class SecureFieldMask: @unchecked Sendable {
             switch self {
             case .noAccess: return "允许辅助功能以共享屏幕"
             case .noBounds: return "屏幕已暂停：当前聚焦的是密码输入框"
-            case .focusedUnknown: return "Freefall 无法检查当前聚焦的输入框是否为密码框。请点击该应用内部后继续。"
-            case .webFieldUnknown: return "Freefall 无法检查此页面的密码输入框。请点击页面内部后继续。"
+            case .focusedUnknown: return "SayAll 无法检查当前聚焦的输入框是否为密码框。请点击该应用内部后继续。"
+            case .webFieldUnknown: return "SayAll 无法检查此页面的密码输入框。请点击页面内部后继续。"
             case .webPageTooLarge: return "此页面过大，无法检查密码输入框。请点击某个输入框后继续。"
-            case .webPageHidden: return "Freefall 无法看到此页面的内容，因此无法检查其中的密码输入框。"
+            case .webPageHidden: return "SayAll 无法看到此页面的内容，因此无法检查其中的密码输入框。"
             }
         }
     }

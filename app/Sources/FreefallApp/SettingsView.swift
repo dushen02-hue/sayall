@@ -103,7 +103,7 @@ struct SettingsView: View {
             Section(header: FormHeader("屏幕标注")) {
                 Toggle(isOn: $state.drawingOn) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("允许 Freefall 在我的屏幕上标注")
+                        Text("允许 SayAll 在我的屏幕上标注")
                         Text("方框、箭头、编号步骤、便签和文字回答。按 Esc 清除；点击某条标注可将其关闭。")
                             .font(T.callout).foregroundStyle(P.ink2)
                     }
@@ -139,13 +139,13 @@ struct SettingsView: View {
             Toggle(isOn: $state.confirmRisky) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("发送、删除、付款或输入密码前先询问")
-                    Text("关闭：Freefall 只会在退出应用或关闭窗口、标签页前询问。").font(T.callout).foregroundStyle(P.ink2)
+                    Text("关闭：SayAll 只会在退出应用或关闭窗口、标签页前询问。").font(T.callout).foregroundStyle(P.ink2)
                 }
             }
             Stepper(value: $state.countdown, in: 1...10) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack { Text("倒计时"); Spacer(); Text("\(state.countdown) 秒").font(T.mono.monospacedDigit()).foregroundStyle(P.ink2) }
-                    Text("确认等待的时长。如果你没有选择「立即」，Freefall 就不会执行。").font(T.callout).foregroundStyle(P.ink2)
+                    Text("确认等待的时长。如果你没有选择「立即」，SayAll 就不会执行。").font(T.callout).foregroundStyle(P.ink2)
                 }
             }
             Toggle(isOn: $state.driveConsent) {
@@ -180,7 +180,7 @@ struct SettingsView: View {
             Toggle(isOn: $state.autoStartBrain) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("自动启动大脑")
-                    Text("当本地大脑地址没有响应时，Freefall 会用你选择的模型和密钥启动一个。")
+                    Text("当本地大脑地址没有响应时，SayAll 会用你选择的模型和密钥启动一个。")
                         .font(T.callout).foregroundStyle(P.ink2)
                 }
             }
@@ -245,7 +245,7 @@ struct SettingsView: View {
                     }
                 }
                 if keyDraft.saveFailed { Text("无法保存到钥匙串，请重试。").foregroundStyle(.red) }
-                Text("密钥保存在你的登录钥匙串中。Freefall 只会把所选模型的密钥（以及用于语音的 OpenAI 密钥）作为环境变量交给它在这台 Mac 上启动的大脑：绝不通过网络传输，也绝不写入文件或日志。保存密钥或更改模型会重启该大脑。你自己启动的大脑或远程大脑使用其自身的环境。")
+                Text("密钥保存在你的登录钥匙串中。SayAll 只会把所选模型的密钥（以及用于语音的 OpenAI 密钥）作为环境变量交给它在这台 Mac 上启动的大脑：绝不通过网络传输，也绝不写入文件或日志。保存密钥或更改模型会重启该大脑。你自己启动的大脑或远程大脑使用其自身的环境。")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
         }
@@ -268,8 +268,8 @@ struct SettingsView: View {
                 }
                 Text(state.sendingText + ".").font(T.callout).foregroundStyle(P.ink2)
                 Text(state.captureMode == .screen
-                     ? "Freefall 运行期间，你当前所用显示器上的所有窗口都会流式传输给模型，同时还会发送你的语音和你正在使用的应用的文本。"
-                     : "只发送该应用的窗口；其他内容全部涂黑，Freefall 也只会在该应用内读取和操作。")
+                     ? "SayAll 运行期间，你当前所用显示器上的所有窗口都会流式传输给模型，同时还会发送你的语音和你正在使用的应用的文本。"
+                     : "只发送该应用的窗口；其他内容全部涂黑，SayAll 也只会在该应用内读取和操作。")
                     .font(T.callout).foregroundStyle(P.ink2)
                 if state.companion.memoryEnabled {
                     Text(state.shownRecipients.isEmpty ? Disclosure.memoryLocal : Disclosure.memorySent)
@@ -281,7 +281,7 @@ struct SettingsView: View {
                 }
             }
             Section(header: FormHeader("模型能看到的内容")) {
-                Toggle("允许模型看到 Freefall", isOn: $state.letModelSeeFreefall)
+                Toggle("允许模型看到 SayAll", isOn: $state.letModelSeeFreefall)
                 Text("关闭：助手图标、状态胶囊和弹出面板会在屏幕捕获中被隐藏。").font(T.callout).foregroundStyle(P.ink2)
             }
             memorySection
@@ -399,7 +399,7 @@ struct SettingsView: View {
                 })) {
                     ForEach(BrainLaunch.Voice.languages, id: \.code) { Text($0.name).tag($0.code) }
                 }
-                Text("你所说的语言。它会传给语音转文字服务，并告诉模型如何理解你的请求。仅对 Freefall 启动的大脑生效。")
+                Text("你所说的语言。它会传给语音转文字服务，并告诉模型如何理解你的请求。仅对 SayAll 启动的大脑生效。")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
             SpeechRecognitionSection(state: state)
@@ -456,7 +456,7 @@ struct SettingsView: View {
 
     var startupSection: some View {
         Section(header: FormHeader("启动")) {
-            Toggle("登录时打开 Freefall", isOn: Binding(get: { launchAtLogin }, set: { on in
+            Toggle("登录时打开 SayAll", isOn: Binding(get: { launchAtLogin }, set: { on in
                 state.loginItem.set(on)
                 launchAtLogin = state.loginItem.isOn
                 launchNote = state.loginItem.note
@@ -510,7 +510,7 @@ struct SettingsView: View {
     /// only while that app is the one Freefall works in or the one in front.
     var appNotesSection: some View {
         Section(header: FormHeader("单个应用的备注")) {
-            Text("模型仅在某个应用中遵循的指令，例如在邮件应用中如何签名。只有当 Freefall 正在该应用中工作或该应用处于最前面时，该应用的备注才会随请求发送，绝不会用于其他应用。备注也绝不会关闭确认步骤。")
+            Text("模型仅在某个应用中遵循的指令，例如在邮件应用中如何签名。只有当 SayAll 正在该应用中工作或该应用处于最前面时，该应用的备注才会随请求发送，绝不会用于其他应用。备注也绝不会关闭确认步骤。")
                 .font(T.callout).foregroundStyle(P.ink2)
             Text(Disclosure.appNotesLine(recipient: state.notesRecipient)).font(T.callout).foregroundStyle(P.ink2)
             if !appNotes.answer.enabled {
@@ -568,7 +568,7 @@ struct SettingsView: View {
                 HStack(spacing: 12) {
                     DropMark(size: 36)
                     VStack(alignment: .leading) {
-                        Text("Freefall").font(T.title)
+                        Text("SayAll").font(T.title)
                         Text("版本 \(Freefall.version)。开源，不绑定模型。").font(T.callout).foregroundStyle(P.ink2)
                     }
                 }

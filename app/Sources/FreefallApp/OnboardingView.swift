@@ -195,11 +195,11 @@ struct OnboardingView: View {
         }
     }
 
-    /// "Freefall" and the three steps, as pills. The step in progress is
+    /// "SayAll" and the three steps, as pills. The step in progress is
     /// filled; finished ones carry a check (never colour alone).
     var topBar: some View {
         HStack(spacing: 12) {
-            Text("Freefall").font(.system(.title3, weight: .bold)).foregroundStyle(OB.ink)
+            Text("SayAll").font(.system(.title3, weight: .bold)).foregroundStyle(OB.ink)
                 .accessibilityHidden(true)
             Spacer()
             HStack(spacing: 2) {
@@ -300,8 +300,8 @@ struct OnboardingView: View {
         case .share: return Copy(title: "发送什么，发给谁", subtitle: "在你同意之前，任何内容都不会离开这台 Mac。")
         case .permissions:
             return grantedCount == 3
-                ? Copy(title: "已全部允许", subtitle: "Freefall 已经可以看、听和操作。这里没有其他需要做的了。")
-                : Copy(title: "让 Freefall 看、听和操作", subtitle: "已允许的项目会收起。每个按钮都会打开「系统设置」中对应的页面。")
+                ? Copy(title: "已全部允许", subtitle: "SayAll 已经可以看、听和操作。这里没有其他需要做的了。")
+                : Copy(title: "让 SayAll 看、听和操作", subtitle: "已允许的项目会收起。每个按钮都会打开「系统设置」中对应的页面。")
         case .voice: return Copy(title: "和它说话", subtitle: "选择一个语音模型，让你的声音留在这台 Mac 上处理。回答会以文字显示在屏幕上。")
         case .practice: return Copy(title: "安全地试一试", subtitle: "可选。就在这里的练习应用里试试，不会触碰你 Mac 上的任何东西。")
         }
@@ -461,7 +461,7 @@ struct OnboardingView: View {
             .buttonStyle(current ? AnyButtonStyle(OBPrimaryButton()) : AnyButtonStyle(OBSecondaryButton()))
             .disabled(isMic && mic.requesting)
             .obControl(button == "允许" ? "允许 \(p.name)" : "为 \(p.name) 打开系统设置",
-                       hint: button == "允许" ? "macOS 只会询问一次" : "打开「隐私与安全性 > \(p.name)」，并在其中为 Freefall 打开开关。")
+                       hint: button == "允许" ? "macOS 只会询问一次" : "打开「隐私与安全性 > \(p.name)」，并在其中为 SayAll 打开开关。")
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 14).fill(current ? OB.cardOn : OB.card))
@@ -470,7 +470,7 @@ struct OnboardingView: View {
 
     var micNote: String? {
         switch mic.status {
-        case .denied: return "请在「隐私与安全性 > 麦克风」中为 Freefall 打开开关。"
+        case .denied: return "请在「隐私与安全性 > 麦克风」中为 SayAll 打开开关。"
         case .restricted: return "你的 Mac 限制了麦克风访问。"
         default: return nil
         }
@@ -487,7 +487,7 @@ struct OnboardingView: View {
                 .buttonStyle(OBSecondaryButton())
                 .disabled(guide.running)
                 .obControl(guide == .idle ? "演示一下" : "再运行一次",
-                           hint: "Freefall 会在上方的练习画面中搜索一个练习目录，不会触碰你 Mac 上的任何东西。")
+                           hint: "SayAll 会在上方的练习画面中搜索一个练习目录，不会触碰你 Mac 上的任何东西。")
                 Text(guide.caption).font(.system(.body, weight: .medium)).foregroundStyle(OB.ink2)
                     .obLabel("练习：\(guide.caption)")
             }
@@ -498,7 +498,7 @@ struct OnboardingView: View {
                 .buttonStyle(OBTextButton(accent: true))
                 .disabled(!flow.maySend(facts) || state.demo == .running)
                 .obControl(hasKey ? "在你自己的屏幕上试一次演练" : "在你自己的屏幕上试试 \(AppState.instantDemoText)",
-                           hint: "演练：Freefall 会在你的真实屏幕上查看并规划，不会点击任何东西。使用你选择的模型。")
+                           hint: "演练：SayAll 会在你的真实屏幕上查看并规划，不会点击任何东西。使用你选择的模型。")
                 if let line = demoLine { Text(line).font(.callout).foregroundStyle(OB.ink2).lineLimit(2) }
             }
             HStack(spacing: 12) {
@@ -517,12 +517,12 @@ struct OnboardingView: View {
                             : "「先询问」已关闭。可在「设置 > 安全」中开启。")
             }
             VStack(spacing: 10) {
-                OBSwitch(title: "登录时打开 Freefall", detail: launchNote,
+                OBSwitch(title: "登录时打开 SayAll", detail: launchNote,
                          isOn: Binding(get: { launchAtLogin }, set: { on in
                              state.loginItem.set(on)
                              launchAtLogin = state.loginItem.isOn
                              launchNote = state.loginItem.note
-                         }), hint: "登录时启动 Freefall")
+                         }), hint: "登录时启动 SayAll")
                 OBSwitch(title: "记住我最近的任务", detail: "保存在这台 Mac 上。每次请求都会附带一份简短摘要。",
                          isOn: $state.companion.memoryEnabled, hint: "记住你最近的任务和明确表达的偏好")
             }
@@ -547,11 +547,11 @@ struct OnboardingView: View {
     /// Only a shortcut that works on this Mac is offered; a clash is said plainly.
     var openLine: some View {
         let open = state.workingOpenShortcut
-        let fallback = "随时可以通过菜单栏图标打开 Freefall，或者从访达中再次打开本应用。"
+        let fallback = "随时可以通过菜单栏图标打开 SayAll，或者从访达中再次打开本应用。"
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 10) {
                 if let open { OBKeycap(text: open.display) }
-                Text(open == nil ? fallback : "可在任意应用中打开 Freefall，即使菜单栏图标被隐藏也能使用。")
+                Text(open == nil ? fallback : "可在任意应用中打开 SayAll，即使菜单栏图标被隐藏也能使用。")
                     .font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -562,7 +562,7 @@ struct OnboardingView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .obLabel((open.map { "按 \($0.words) 可在任意应用中打开 Freefall，即使菜单栏图标被隐藏也能使用。" }
+        .obLabel((open.map { "按 \($0.words) 可在任意应用中打开 SayAll，即使菜单栏图标被隐藏也能使用。" }
                   ?? fallback) + (state.openShortcutNote.map { " " + $0 } ?? ""))
     }
 

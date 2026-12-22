@@ -46,7 +46,7 @@ public final class BrainProcess {
 
     public static var defaultLogURL: URL {
         let dir = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Logs/Freefall")
+            .appendingPathComponent("Logs/SayAll")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("brain.log")
     }
@@ -114,7 +114,7 @@ public final class BrainProcess {
         tokenLock.lock()
         defer { tokenLock.unlock() }
         guard running, let o = owner, o.port != o.requested else { return nil }
-        return "端口 \(o.requested) 已被其他程序（不是 Freefall 大脑）占用，因此 Freefall 的大脑 "
+        return "端口 \(o.requested) 已被其他程序（不是 SayAll 大脑）占用，因此 SayAll 的大脑 "
             + "这次改为监听 \(o.port)。"
     }
 

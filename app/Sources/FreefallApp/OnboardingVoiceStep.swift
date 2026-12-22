@@ -65,7 +65,7 @@ extension OnboardingView {
                 Text("本机语音识别需要此大脑使用 Python 3.12 或 3.13。你仍然可以使用云端，或稍后在「设置 > 语音」中配置。")
                     .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
             } else if speech.needsRuntime {
-                Text("此大脑不包含本机语音识别。Freefall.dmg 安装包中已包含。你仍然可以使用云端。")
+                Text("此大脑不包含本机语音识别。SayAll.dmg 安装包中已包含。你仍然可以使用云端。")
                     .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 0) {

@@ -54,14 +54,14 @@ extension OnboardingView {
     /// speech to text and the safety check still go to that company.
     static let demoLine = "演示模型在这台 Mac 上运行，且绝不会实际操作。它只展示计划和将要操作的位置。选择真实模型才能真正完成任务。"
 
-    static let firstLookHint = "无需模型、密钥和权限的演练：Freefall 会把这句话转成滚动指令并展示给你。"
+    static let firstLookHint = "无需模型、密钥和权限的演练：SayAll 会把这句话转成滚动指令并展示给你。"
         + "不会移动任何东西，不会捕获屏幕，也不会有任何内容离开这台 Mac。"
 
     /// What the first look did, in one line; nil before it ran.
     var firstLookLine: String? {
         switch state.firstLookState {
         case .idle: return nil
-        case .running: return state.brainNote ?? "正在这台 Mac 上启动 Freefall"
+        case .running: return state.brainNote ?? "正在这台 Mac 上启动 SayAll"
         case .done:
             let time = state.firstLookMS.map { "，用时 \($0) 毫秒" } ?? ""
             return "完成\(time)：「\(AppState.instantDemoText)」在无模型的情况下变成了滚动指令。演练模式，未做任何操作。"
@@ -148,7 +148,7 @@ extension OnboardingView {
                     ChatGPTSignInControls(state: state)
                 }
             }
-            Text("Freefall 只会询问每个工具是否已登录，绝不会打开它们的登录文件。")
+            Text("SayAll 只会询问每个工具是否已登录，绝不会打开它们的登录文件。")
                 .font(.caption).foregroundStyle(OB.ink2)
         }
     }

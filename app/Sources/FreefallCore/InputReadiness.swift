@@ -65,10 +65,10 @@ public enum InputReadiness {
     static let settings = "系统设置 > 隐私与安全性"
 
     public static func screenRecording() -> Problem {
-        Problem(id: "screen-recording", short: "允许 Freefall 使用屏幕录制",
-                full: "Freefall 无法看到屏幕：Freefall 的「屏幕录制」权限已关闭。请打开「\(settings) > "
-                    + "屏幕与系统音频录制」，为 Freefall（而不是你的终端）打开开关，然后退出并重新打开 Freefall。"
-                    + "如果开关已经打开，请用 - 移除 Freefall，再用 + 添加当前这份副本。")
+        Problem(id: "screen-recording", short: "允许 SayAll 使用屏幕录制",
+                full: "SayAll 无法看到屏幕：SayAll 的「屏幕录制」权限已关闭。请打开「\(settings) > "
+                    + "屏幕与系统音频录制」，为 SayAll（而不是你的终端）打开开关，然后退出并重新打开 SayAll。"
+                    + "如果开关已经打开，请用 - 移除 SayAll，再用 + 添加当前这份副本。")
     }
 
     /// Settings note for a switch that is on in System Settings but does not
@@ -79,16 +79,16 @@ public enum InputReadiness {
         if !p.screenRecordingWorks { off.append("屏幕录制") }
         if !p.accessibility { off.append(controlName) }
         guard !off.isEmpty else { return nil }
-        return "系统设置中已经为 Freefall 打开了？更新或重新构建后，macOS 可能仍保留旧副本的条目。"
-            + "请在「\(off.joined(separator: " 和 "))」中选中 Freefall，用 - 移除，再用 + 添加当前这份副本，然后退出并重新打开 Freefall。"
+        return "系统设置中已经为 SayAll 打开了？更新或重新构建后，macOS 可能仍保留旧副本的条目。"
+            + "请在「\(off.joined(separator: " 和 "))」中选中 SayAll，用 - 移除，再用 + 添加当前这份副本，然后退出并重新打开 SayAll。"
     }
 
     public static func accessibility(controlName: String = ControlPermission.name()) -> Problem {
         Problem(id: "accessibility",
-                short: (controlName == "辅助功能" || controlName == "Accessibility") ? "允许 Freefall 使用辅助功能" : "在保护覆盖中允许 Freefall",
-                full: "Freefall 无法读取或操作其他应用：Freefall 的「\(controlName)」权限已关闭，因此不会发送屏幕，也不会点击或输入任何内容。"
+                short: (controlName == "辅助功能" || controlName == "Accessibility") ? "允许 SayAll 使用辅助功能" : "在保护覆盖中允许 SayAll",
+                full: "SayAll 无法读取或操作其他应用：SayAll 的「\(controlName)」权限已关闭，因此不会发送屏幕，也不会点击或输入任何内容。"
                     + "请打开「\(settings) > \(controlName)」，为 Freefall（而不是你的终端）打开开关。"
-                    + "如果已经打开，请关闭再重新打开，或用 - 移除 Freefall 后再用 + 添加当前这份副本。")
+                    + "如果已经打开，请关闭再重新打开，或用 - 移除 SayAll 后再用 + 添加当前这份副本。")
     }
 
     public static func microphone(_ state: Microphone) -> Problem? {
@@ -96,12 +96,12 @@ public enum InputReadiness {
         case .allowed, .notAsked:
             return nil  // not asked yet: starting the mic asks macOS
         case .denied:
-            return Problem(id: "microphone", short: "允许 Freefall 使用麦克风",
-                           full: "Freefall 无法听到你：Freefall 的麦克风权限已关闭。请打开「\(settings) > "
-                               + "麦克风」并为 Freefall 打开开关，或者改为输入请求。")
+            return Problem(id: "microphone", short: "允许 SayAll 使用麦克风",
+                           full: "SayAll 无法听到你：SayAll 的麦克风权限已关闭。请打开「\(settings) > "
+                               + "麦克风」并为 SayAll 打开开关，或者改为输入请求。")
         case .restricted:
             return Problem(id: "microphone", short: "麦克风在此处被禁止",
-                           full: "Freefall 无法听到你：这台 Mac 上的麦克风访问受到限制（由描述文件"
+                           full: "SayAll 无法听到你：这台 Mac 上的麦克风访问受到限制（由描述文件"
                                + "或屏幕使用时间导致）。请改为输入请求。")
         }
     }

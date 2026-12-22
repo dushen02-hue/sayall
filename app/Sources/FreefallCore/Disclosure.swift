@@ -225,12 +225,12 @@ public enum Disclosure {
     /// With memory on (the default) it also says what memory sends.
     public static func firstRun(recipients: [String], voiceLocal: Bool = false, memoryOn: Bool = false) -> String {
         guard !recipients.isEmpty else {
-            let base = "Freefall 运行期间，只在这台 Mac 上读取你的屏幕、你的语音以及你正在使用的应用文本。"
+            let base = "SayAll 运行期间，只在这台 Mac 上读取你的屏幕、你的语音以及你正在使用的应用文本。"
             return memoryOn ? base + " " + memoryLocal : base
         }
         let base = voiceLocal
-            ? "Freefall 运行期间，会把你的屏幕和你正在使用的应用文本发送给 \(list(recipients))。你的语音留在这台 Mac 上。"
-            : "Freefall 运行期间，会把你的屏幕、你的语音以及你正在使用的应用文本发送给 \(list(recipients))。"
+            ? "SayAll 运行期间，会把你的屏幕和你正在使用的应用文本发送给 \(list(recipients))。你的语音留在这台 Mac 上。"
+            : "SayAll 运行期间，会把你的屏幕、你的语音以及你正在使用的应用文本发送给 \(list(recipients))。"
         return memoryOn ? base + " " + memorySent : base
     }
 
@@ -254,7 +254,7 @@ public enum Disclosure {
         guard let recipient else {
             return "单个应用的备注留在这台 Mac 上：你选择的模型在本机运行。"
         }
-        return "当 Freefall 正在某个应用中工作或该应用处于最前面时，该应用的备注会随请求发送给 \(recipient)。"
+        return "当 SayAll 正在某个应用中工作或该应用处于最前面时，该应用的备注会随请求发送给 \(recipient)。"
     }
 
     /// Memory (Settings > Privacy), when the model is remote.

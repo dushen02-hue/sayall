@@ -392,7 +392,7 @@ public final class ClientSession {
         return true
     }
 
-    public static let unverifiedBrain = "大脑端口上有另一个程序在应答，且无法证明它就是 Freefall 启动的大脑。未向它发送任何内容。"
+    public static let unverifiedBrain = "大脑端口上有另一个程序在应答，且无法证明它就是 SayAll 启动的大脑。未向它发送任何内容。"
 
     /// A capturer for this session. A restart (Private mode retry) continues
     /// the numbering: the brain refuses a frame whose seq is not above the
@@ -447,7 +447,7 @@ public final class ClientSession {
         let message: String
         if !permitted {
             message = "请检查屏幕录制权限"
-        } else if cause.domain == "Freefall", cause.code == 2 {
+        } else if cause.domain == "SayAll", cause.code == 2 {
             message = source.options.targetApp == nil ? "请选择要共享的应用" : "请显示被共享应用的窗口"
         } else {
             message = "屏幕捕获失败，请尝试重新连接。"

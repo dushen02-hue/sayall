@@ -13,7 +13,7 @@ public enum ChatGPTPlan {
 
     /// The one line shown next to the option.
     public static let explainer =
-        "通过你已登录的 Codex CLI 使用你的 ChatGPT 套餐进行规划。无需 API 密钥；Freefall 只运行该 CLI，绝不会读取你的 Codex 登录信息。"
+        "通过你已登录的 Codex CLI 使用你的 ChatGPT 套餐进行规划。无需 API 密钥；SayAll 只运行该 CLI，绝不会读取你的 Codex 登录信息。"
 
     public enum SignIn: Equatable, Sendable {
         case unchecked, missing, chatgpt, apiKey, signedOut, unknown

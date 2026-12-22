@@ -143,19 +143,19 @@ public enum BrainLaunch {
     /// would start. That program gets no session.
     public static func foreignListenerNote(url: String) -> String {
         let place = localEndpoint(url).map { "端口 \($0.port)" } ?? "大脑端口"
-        return "一个不是由本应用启动的 Freefall 大脑正在使用 \(place)，因此 Freefall 没有连接到它。"
+        return "一个不是由本应用启动的 SayAll 大脑正在使用 \(place)，因此 SayAll 没有连接到它。"
             + "请退出那个大脑；如果你想使用自己启动的大脑，请在「设置 > 大脑」中关闭「自动启动大脑」。"
     }
 
     /// The brain URL's port and the next `count` are all held by other programs.
     public static func portsTakenMessage(port: Int, count: Int) -> String {
-        "端口 \(port) 及其后 \(count) 个端口已被其他程序（不是 Freefall 大脑）占用，因此 Freefall 的大脑无法启动。"
+        "端口 \(port) 及其后 \(count) 个端口已被其他程序（不是 SayAll 大脑）占用，因此 SayAll 的大脑无法启动。"
             + "请退出其中一个程序（查看占用：lsof -nP -iTCP:\(port) -sTCP:LISTEN），或在「设置 > 大脑」中换一个端口。"
     }
 
     /// What the app says when auto-start is on but the brain it started is
     /// not there to prove itself; it opens no session then.
-    public static let ownBrainMissingNote = "Freefall 启动的大脑没有在运行，因此 Freefall 没有连接。请重试；"
+    public static let ownBrainMissingNote = "SayAll 启动的大脑没有在运行，因此 SayAll 没有连接。请重试；"
         + "如果你想使用自己启动的大脑，请在「设置 > 大脑」中关闭「自动启动大脑」。"
 
     /// Constant-time comparison of two proofs.
@@ -182,7 +182,7 @@ public enum BrainLaunch {
         let p = provider(named: name)
         var note = "正在使用已在 \(brainURL) 运行的大脑。"
         if let account = p.keyAccount, keySaved {
-            note += " 你的 \(p.name) 密钥已保存在 Freefall 中，但这个大脑是在应用之外启动的，使用的是它自己的环境变量（\(account)）。"
+            note += " 你的 \(p.name) 密钥已保存在 SayAll 中，但这个大脑是在应用之外启动的，使用的是它自己的环境变量（\(account)）。"
         }
         return note
     }
@@ -275,13 +275,13 @@ public enum BrainLaunch {
 
     /// What to run once before the Local model works: the exact `ollama pull`
     /// for the model that will be used (the default when the field is empty).
-    /// Freefall never downloads it, so the onboarding names the command.
+    /// SayAll never downloads it, so the onboarding names the command.
     public static func localPullHint(model: String) -> String {
         let m = model.trimmingCharacters(in: .whitespacesAndNewlines)
         let local = provider(named: "Local")
         let name = m.isEmpty ? local.defaultModel : m
         let size = name == local.defaultModel ? "（约 3.3 GB 下载）" : ""
-        return "使用这台 Mac 上的 Ollama。无需密钥，不上传云端。请安装 Ollama，然后在终端中运行一次 ollama pull \(name)\(size)。Freefall 不会替你下载。"
+        return "使用这台 Mac 上的 Ollama。无需密钥，不上传云端。请安装 Ollama，然后在终端中运行一次 ollama pull \(name)\(size)。SayAll 不会替你下载。"
     }
 
     /// "OpenRouter" + "google/gemini-3.1-flash-lite" -> "openrouter:google/gemini-3.1-flash-lite".
@@ -344,7 +344,7 @@ public enum BrainLaunch {
         case notInstalled
     }
 
-    /// The repo root when the app runs from `<root>/app/build/Freefall.app`.
+    /// The repo root when the app runs from `<root>/app/build/SayAll.app`.
     public static func rootNextTo(bundlePath: String) -> String {
         URL(fileURLWithPath: bundlePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().path
@@ -444,7 +444,7 @@ public enum BrainLaunch {
     }
 
     public static let notInstalledMessage =
-        "Freefall 找不到它的数据大脑。请在 Freefall 文件夹中运行：make app"
+        "SayAll 找不到它的数据大脑。请在 SayAll 文件夹中运行：make app"
 
     /// Turn the tail of the brain's log into one plain sentence. `bundled`:
     /// the brain shipped inside the app, so the fix is a fresh download, not
@@ -453,10 +453,10 @@ public enum BrainLaunch {
         let t = logTail
         if bundled && (t.contains("No module named") || t.contains("ModuleNotFoundError")
             || t.contains("Library not loaded") || t.contains("code signature")) {
-            return "Freefall 内置的大脑已损坏。请重新下载 Freefall 并替换此应用。"
+            return "SayAll 内置的大脑已损坏。请重新下载 SayAll 并替换此应用。"
         }
         if t.contains("No module named") || t.contains("ModuleNotFoundError") {
-            return "大脑的 Python 环境不完整。请在 Freefall 文件夹中运行：make app"
+            return "大脑的 Python 环境不完整。请在 SayAll 文件夹中运行：make app"
         }
         if t.contains("already in use") || t.contains("Address already in use") || t.contains("Errno 48") {
             return "端口 \(port) 已被其他程序占用。请退出该程序，或在「设置」中更改大脑地址。"
